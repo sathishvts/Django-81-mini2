@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses</title>
+</head>
+<body>
+    <h2>Course List</h2>
+    {% for course in courses %}
+        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+            <strong>Title:</strong> {{ course.title }}<br>
+            <strong>Description:</strong> {{ course.description }}<br>
+            <strong>Teachers:</strong>
+            {% for teacher in course.teachers.all %}
+                {{ teacher.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}<br>
+            <strong>Lessons:</strong>
+            <ul>
+                {% for lesson in course.lessons.all %}
+                    <li>{{ lesson.title }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+</body>
+</html>
